@@ -31,14 +31,13 @@ while game_running:
         snake.extend()
         scoreboard.increase()
 
-    if snake.head.xcor()>280 or snake.head.xcor()<-280 or snake.head.ycor()>220 or snake.head.ycor()<-220:
-        game_running=False
-        scoreboard.game_over()
+    if snake.head.xcor()>290 or snake.head.xcor()<-290 or snake.head.ycor()>240 or snake.head.ycor()<-240:
+        scoreboard.reset()
+        snake.reset()
 
     for segment in snake.segments[1:]:
         if snake.head.distance(segment)<10:
-            game_running=False
-            scoreboard.game_over()
+            scoreboard.reset()
 screen.exitonclick()
 
 
